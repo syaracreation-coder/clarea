@@ -1,0 +1,1909 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #F6F2ED;
+    font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    color: #594437;
+    padding: 30px 16px;
+    margin: 0;
+    text-align: center;
+    line-height: 1.6;
+}
+
+h1 {
+    color: #594437;
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+h2 {
+    color: #594437;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+h3 {
+    color: #795E4B;
+    font-weight: 500;
+}
+
+p {
+    color: #806E60;
+    font-size: 15px;
+}
+
+section {
+    background-color: #FFFFFF;
+    padding: 25px;
+    border-radius: 24px;
+    max-width: 550px;
+    margin: 25px auto;
+    border: 1px solid #EAE1D8;
+    box-shadow: 0 5px 25px rgba(89, 68, 55, 0.04);
+}
+
+button {
+    background-color: #F2EBE3;
+    color: #594437;
+    border: 1px solid #E3D8CD;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #795E4B;
+    color: white;
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+#nouvelleTache {
+    padding: 14px;
+    border: 1px solid #E3D8CD;
+    border-radius: 12px;
+    font-size: 16px;
+    width: 65%;
+    background-color: #FAF7F3;
+    color: #594437;
+}
+
+#nouvelleTache + button {
+    background-color: #795E4B;
+    color: white;
+}
+
+#listeTaches {
+    list-style: none;
+    padding: 0;
+}
+
+#listeTaches li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #FAF7F3;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 14px;
+    text-align: left;
+}
+
+#listeTaches span {
+    flex: 1;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: #795E4B;
+    cursor: pointer;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+#listeTaches button {
+    padding: 8px;
+    margin: 0;
+    border: none;
+    font-size: 12px;
+}
+
+#mesPensees {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #E3D8CD;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 16px;
+    resize: vertical;
+    min-height: 150px;
+    background-color: #FAF7F3;
+    color: #594437;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8C7A6B;
+}
+
+input:focus,
+textarea:focus,
+button:focus-visible {
+    outline: 2px solid #B49A85;
+    outline-offset: 2px;
+}
+
+#mesPensees + button {
+    background-color: #795E4B;
+    color: white;
+    width: 100%;
+    margin: 15px 0;
+}
+
+#planAction {
+    text-align: left;
+    margin-top: 20px;
+}
+
+#planAction button {
+    background-color: #795E4B;
+    color: white;
+}
+
+#aideTache {
+    background-color: #FAF7F3 !important;
+    border: 1px solid #E3D8CD;
+    text-align: left;
+}
+
+progress {
+    accent-color: #795E4B !important;
+}
+
+progress::-webkit-progress-bar {
+    background-color: #E9DDD0;
+    border-radius: 10px;
+}
+
+progress::-webkit-progress-value {
+    background-color: #795E4B;
+    border-radius: 10px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    #listeTaches li {
+        gap: 6px;
+        padding: 10px;
+    }
+
+    #nouvelleTache {
+        width: 60%;
+    }
+}
+
+/* Design des rappels */
+
+section:has(input[type="date"]) input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid #E0D3C5;
+    border-radius: 12px;
+    background: #F9F5F1;
+    color: #795E4B;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+section:has(input[type="date"]) > button {
+    width: 100%;
+    margin-top: 15px;
+    background: #795E4B;
+    color: white;
+}
+
+section:has(input[type="date"]) ul {
+    list-style: none;
+    padding: 0;
+}
+
+section:has(input[type="date"]) li {
+    background: #F9F5F1;
+    border-radius: 15px;
+    padding: 15px;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Alignement des rappels */
+
+#listeRappels li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px 44px;
+    align-items: center;
+    gap: 10px;
+}
+
+#listeRappels li > span {
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+#listeRappels li > button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* Tableau de bord Mon aujourd'hui */
+
+.resumeJournee {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.carteResume {
+    background: #F2EBE3;
+    border-radius: 18px;
+    padding: 18px 10px;
+}
+
+.carteResume h3 {
+    font-size: 32px;
+    margin: 0;
+    color: #795E4B;
+}
+
+.carteResume p {
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+#dateAujourdhui {
+    text-transform: capitalize;
+    color: #806E60;
+}
+
+#prioriteJour {
+    background: #FAF7F3;
+    border: 1px solid #E3D8CD;
+    border-radius: 14px;
+    padding: 15px;
+    min-height: 50px;
+}
+/* Niveau d'énergie sélectionné */
+
+.energieSelectionnee {
+    background-color: #795E4B;
+    color: white;
+    border-color: #795E4B;
+}
+/* Design du prochain rappel */
+
+#texteProchainRappel {
+    background: #FAF7F3;
+    border: 1px solid #E3D8CD;
+    border-radius: 14px;
+    padding: 15px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+#progressionJournee {
+    border-top: 1px solid #EAE1D8;
+    margin-top: 25px;
+    padding-top: 10px;
+}
+
+#encouragementJour {
+    font-size: 14px;
+    font-style: italic;
+    padding: 5px 10px;
+}
+/* Alignement des tâches de demain */
+#listeTachesDemain {
+    list-style: none;
+    padding: 0;
+}
+
+#listeTachesDemain li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #F9F5F1;
+    border-radius: 15px;
+    padding: 15px;
+    margin-top: 12px;
+    text-align: left;
+}
+
+#listeTachesDemain button {
+    flex-shrink: 0;
+    margin: 0;
+    font-size: 14px;
+}
+/* Menu de navigation CLARÉA */
+body {
+    padding-bottom: 110px;
+}
+
+#menuClarea {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #FFFFFF;
+    border-top: 1px solid #E0D3C5;
+    padding: 12px 8px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 1000;
+}
+
+#menuClarea button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: #A99A8D;
+    padding: 8px 0;
+    margin: 0;
+    font-size: 12px;
+    border-radius: 0;
+}
+
+#menuClarea svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#menuClarea button.actif {
+    color: #795E4B;
+    font-weight: 600;
+}
+/* Accueil personnalisé CLARÉA */
+
+#accueilPersonnalise {
+    text-align: left;
+}
+
+#accueilPersonnalise h2 {
+    font-size: 24px;
+    margin: 0 0 10px;
+}
+
+#choixAmbiance {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 15px 0;
+}
+
+#choixAmbiance button {
+    width: 100%;
+    margin: 0;
+    padding: 14px 5px;
+    border-radius: 16px;
+    font-size: 14px;
+    background: #F3EAE0;
+    color: #795E4B;
+}
+
+#choixAmbiance button.actif {
+    background: #795E4B;
+    color: white;
+}
+
+#carteBienveillance {
+    background: linear-gradient(135deg, #F5E9DB, #E8D4C0);
+    border: 1px solid #FFFFFF;
+    border-radius: 22px;
+    padding: 20px;
+    margin: 18px 0;
+    box-shadow: 0 6px 20px #795E4B15;
+}
+
+#carteBienveillance h3 {
+    font-size: 19px;
+    line-height: 1.5;
+    color: #594437;
+    margin: 12px 0;
+}
+
+#carteBienveillance p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+#carteBienveillance p:last-child {
+    font-style: italic;
+    font-size: 12px;
+}
+/* Image d'ambiance CLARÉA */
+#imageAmbiance {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+    margin-bottom: 15px;
+}
+/* Accueil compact CLARÉA */
+
+.logoClarea {
+    font-size: 26px;
+    letter-spacing: 5px;
+    margin: 15px 0;
+    font-weight: 500;
+}
+
+#monAujourdhui {
+    padding: 16px;
+}
+
+#accueilPersonnalise h2 {
+    font-size: 22px;
+}
+
+#accueilPersonnalise > p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+#choixAmbiance {
+    gap: 8px;
+    margin: 12px 0;
+}
+
+#choixAmbiance button {
+    padding: 12px 5px;
+}
+
+#carteBienveillance {
+    padding: 12px;
+    margin: 12px 0;
+}
+
+#imageAmbiance {
+    height: 130px;
+    margin-bottom: 10px;
+}
+
+#carteBienveillance h3 {
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+#carteBienveillance p {
+    font-size: 13px;
+    margin: 5px 0;
+}
+/* Afficher les images en entier */
+#imageAmbiance {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    display: block;
+    border-radius: 20px;
+}
+#carteBienveillance {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+#imageAmbiance {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0;
+}
+
+#carteBienveillance::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 40%,
+        rgba(35, 25, 20, 0.8)
+    );
+    pointer-events: none;
+}
+
+#carteBienveillance > p,
+#carteBienveillance > h3 {
+    position: absolute;
+    z-index: 1;
+    left: 18px;
+    right: 18px;
+    margin: 0;
+    color: white;
+}
+
+#carteBienveillance > p:first-of-type {
+    top: 15px;
+    font-size: 12px;
+    text-shadow: 0 1px 5px #33251c;
+}
+
+#messageBienveillance {
+    bottom: 85px;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+#conseilBienveillance {
+    bottom: 35px;
+    font-size: 13px;
+}
+
+#carteBienveillance > p:last-of-type {
+    bottom: 12px;
+    font-size: 11px;
+    font-style: italic;
+}
+#messageBienveillance {
+    bottom: 65px;
+    font-weight: 400;
+    font-family: Georgia, serif;
+    font-size: 20px;
+}
+
+#conseilBienveillance {
+    bottom: 32px;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+#carteBienveillance > p:last-of-type {
+    font-size: 11px;
+    opacity: 0.85;
+}
+/* Fond nuageux CLARÉA */
+body {
+    background-color: #F6F2ED;
+    background-image: url("images/fond.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+/* Effet verre dépoli CLARÉA */
+body > section {
+    background: rgba(255, 249, 242, 0.65);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 8px 25px rgba(89, 68, 55, 0.08);
+    border-radius: 26px;
+}
+
+#menuClarea {
+    background: rgba(255, 249, 242, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+/* Logo CLARÉA */
+body > h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: 400;
+    letter-spacing: 7px;
+    color: #594437;
+    text-align: center;
+    margin: 25px 0;
+}
+/* Typographie générale CLARÉA */
+body,
+button,
+input,
+textarea,
+select,
+h1, h2, h3, h4,
+p, span, li, label {
+    font-family: Georgia, serif;
+}
+/* Ambiances CLARÉA : ligne horizontale */
+#choixAmbiance {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 5px 2px 12px;
+    margin: 12px 0;
+    scrollbar-width: none;
+}
+
+#choixAmbiance::-webkit-scrollbar {
+    display: none;
+}
+
+#choixAmbiance button {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 9px 13px;
+    margin: 0;
+    border-radius: 30px;
+    font-size: 12px;
+    white-space: nowrap;
+    background: rgba(255, 249, 242, 0.65);
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+#choixAmbiance button.actif {
+    background: #795E4B;
+    color: white;
+}
+/* Photo CLARÉA plus compacte */
+#imageAmbiance {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Texte adapté à la petite photo */
+#messageBienveillance {
+    bottom: 48px;
+    font-size: 16px;
+}
+
+#conseilBienveillance {
+    bottom: 23px;
+    font-size: 11px;
+}
+
+#carteBienveillance > p:first-of-type {
+    top: 8px;
+    font-size: 11px;
+}
+
+#carteBienveillance > p:last-of-type {
+    display: none;
+}
+/* Signature du logo CLARÉA */
+.logoClarea {
+    font-family: "Snell Roundhand", "Segoe Script",
+                 "Brush Script MT", cursive !important;
+    font-size: 48px;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 2px;
+    color: #795E4B;
+    text-align: center;
+    margin: 20px 0 25px;
+}
+/* Signature luxe minimaliste CLARÉA */
+.logoClarea {
+    font-family: "Didot", "Bodoni 72", Georgia, serif !important;
+    font-size: 58px;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 4px;
+    color: #594437;
+    text-align: center;
+    margin: 20px 0;
+}
+/* Les petites ambiances de CLARÉA */
+
+#choixAmbiance {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    overflow: visible;
+}
+
+#choixAmbiance button,
+#choixAmbiance button.actif {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: #594437;
+    padding: 4px 0;
+    font-size: 11px;
+    width: 100%;
+}
+
+#choixAmbiance button img {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 50%;
+    padding: 3px;
+    border: 1px solid transparent;
+}
+
+#choixAmbiance button.actif img {
+    border-color: #795E4B;
+}
+
+#choixAmbiance button.actif {
+    font-weight: bold;
+}
+/* Accueil luxe minimaliste */
+
+.logoClarea {
+    margin: 10px 0 15px;
+    line-height: 1.2;
+}
+
+#monAujourdhui {
+    margin-top: 15px;
+}
+
+#monAujourdhui h2 {
+    font-family: "Didot", Georgia, serif;
+    font-weight: 400;
+    font-size: 24px;
+    margin: 12px 0;
+}
+
+#accueilPersonnalise > p {
+    font-weight: 400;
+    font-size: 14px;
+}
+
+.carteResume {
+    padding: 12px;
+}
+
+.carteResume h3 {
+    font-weight: 400;
+    font-size: 26px;
+    margin: 5px 0;
+}
+
+.carteResume p {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+#dateAujourdhui {
+    font-size: 13px;
+    margin: 8px 0 12px;
+}
+/* Typographie signature CLARÉA */
+
+body, button, input, textarea, select,
+h1, h2, h3, h4, p, span, li, label {
+    font-family: "Didot", "Bodoni 72", Georgia, serif !important;
+    font-weight: 400;
+}
+
+#messageBienveillance {
+    font-weight: 400;
+}
+
+#conseilBienveillance {
+    font-weight: 400;
+}
+/* Écriture en majuscules */
+body, h1, h2, h3, h4, p, span,
+button, label, li, input, textarea {
+    text-transform: uppercase !important;
+    letter-spacing: 1px;
+}
+
+.logoClarea {
+    letter-spacing: 4px;
+}
+/* Correction des textes sur les photos */
+
+#carteBienveillance {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 125px;
+    padding: 14px;
+    box-sizing: border-box;
+}
+
+#imageAmbiance {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#carteBienveillance > h3,
+#carteBienveillance > p {
+    position: relative;
+    inset: auto;
+    margin: 3px 0;
+    text-transform: none !important;
+    letter-spacing: 0;
+    line-height: 1.4;
+    color: white;
+}
+
+#carteBienveillance > h3 {
+    font-size: 16px;
+}
+
+#carteBienveillance > p {
+    font-size: 12px;
+}
+/* Résumé de journée compact */
+
+#monAujourdhui .carteResume {
+    padding: 8px 5px;
+    min-height: 0;
+    height: auto;
+    border-radius: 16px;
+    background: rgba(255, 249, 242, 0.4);
+}
+
+#monAujourdhui .carteResume h3 {
+    font-size: 22px;
+    margin: 0;
+    line-height: 1.2;
+}
+
+#monAujourdhui .carteResume p {
+    font-size: 10px;
+    margin: 4px 0;
+}
+
+/* Mettre en valeur les paysages */
+
+#carteBienveillance {
+    min-height: 165px;
+}
+/* Nouvelle disposition de l'accueil */
+
+#monAujourdhui {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 12px;
+}
+
+#accueilPersonnalise {
+    display: contents;
+}
+
+#accueilPersonnalise > h2,
+#accueilPersonnalise > p,
+#choixAmbiance,
+#monAujourdhui > h2,
+#dateAujourdhui {
+    grid-column: 1 / -1;
+}
+
+#carteBienveillance {
+    grid-column: 1;
+    grid-row: 6;
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+    margin: 0;
+}
+
+.resumeJournee {
+    grid-column: 2;
+    grid-row: 6;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+}
+
+#monAujourdhui .carteResume {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    padding: 10px;
+}
+
+#carteBienveillance > h3 {
+    font-size: 14px;
+}
+
+#carteBienveillance > p {
+    font-size: 11px;
+}
+/* Accueil compact et élégant */
+
+#monAujourdhui {
+    gap: 8px;
+    padding: 14px;
+}
+
+#accueilPersonnalise > h2,
+#monAujourdhui > h2 {
+    margin: 4px 0;
+    font-size: 19px;
+    line-height: 1.3;
+}
+
+#accueilPersonnalise > p {
+    margin: 2px 0;
+    font-size: 12px;
+}
+
+#choixAmbiance {
+    margin: 5px 0;
+    padding: 4px 0;
+}
+
+#dateAujourdhui {
+    margin: 0 0 4px;
+    font-size: 11px;
+}
+
+#carteBienveillance,
+.resumeJournee {
+    grid-row: auto;
+}
+
+#carteBienveillance {
+    grid-row: 5;
+}
+
+.resumeJournee {
+    grid-row: 5;
+}
+#accueilPersonnalise > .bienvenueClarea {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin: 4px 0;
+}
+#accueilPersonnalise > h2,
+#accueilPersonnalise > p {
+    text-align: center !important;
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 4px 0;
+}
+/* Un instant pour soi */
+
+#instantPourSoi {
+    background: rgba(255, 249, 242, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 26px;
+    padding: 22px;
+}
+
+#instantPourSoi h2,
+#instantPourSoi h3 {
+    font-family: Didot, "Bodoni 72", serif;
+    font-weight: 400;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+#instantPourSoi h3 {
+    font-size: 23px;
+    margin: 24px 0 16px;
+}
+
+#instantPourSoi article p {
+    font-family: Baskerville, Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.7;
+    text-align: left;
+    text-transform: none !important;
+    letter-spacing: 0;
+    color: #594437;
+    margin: 14px 0;
+}
+
+#instantPourSoi .sloganClarea {
+    text-align: center;
+    font-style: italic;
+    margin-top: 28px;
+}
+
+#instantPourSoi > button {
+    background: transparent;
+    color: #795E4B;
+    border: none;
+    display: block;
+    margin: 0;
+    padding: 8px;
+}
+#boutonInstant {
+    grid-column: 1 / -1;
+    grid-row: 8;
+    background: transparent;
+    color: #795E4B;
+    border: none;
+    font-family: Didot, serif;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin: 0;
+    padding: 8px;
+    width: 100%;
+}
+/* Lecture épurée */
+
+#instantPourSoi h2 {
+    font-size: 19px;
+    margin: 8px 0 16px;
+}
+
+#instantPourSoi h3 {
+    font-size: 20px;
+    margin: 18px 0 12px;
+}
+
+#instantPourSoi article p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+#instantPourSoi {
+    background: rgba(255, 249, 242, 0.35);
+}
+/* Signature de la créatrice */
+#instantPourSoi .signatureClarea {
+    font-family: "Didot", Georgia, serif !important;
+    font-size: 16px !important;
+    font-weight: 400;
+    font-style: italic;
+    text-align: right;
+    text-transform: none !important;
+    letter-spacing: 0;
+    color: #795E4B;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+/* Écriture droite et alignée */
+#instantPourSoi .signatureClarea {
+    font-style: normal !important;
+    text-align: right;
+}
+
+#instantPourSoi .sloganClarea {
+    font-style: normal !important;
+    text-align: center;
+}
+
+#instantPourSoi .histoireClarea p:not(.signatureClarea):not(.sloganClarea) {
+    text-align: justify;
+}
+/* Typographie de l'histoire de CLARÉA */
+#instantPourSoi,
+#instantPourSoi h2,
+#instantPourSoi h3,
+#instantPourSoi p,
+#instantPourSoi button {
+    font-family: "Didot", Georgia, serif !important;
+    font-style: normal !important;
+    font-weight: 400 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+/* Lecture confortable */
+#instantPourSoi .histoireClarea p {
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+    font-style: normal !important;
+    word-spacing: normal !important;
+    text-align: left;
+}
+
+#instantPourSoi .sloganClarea {
+    text-align: center !important;
+}
+
+#instantPourSoi .signatureClarea {
+    text-align: right !important;
+    font-size: 14px !important;
+}
+#instantPourSoi .histoireClarea p:not(.signatureClarea):not(.sloganClarea) {
+    text-align: left !important;
+}
+#instantPourSoi button {
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+}
+/* Onglets Aujourd'hui et Demain */
+
+#ongletsTaches {
+    display: flex;
+    gap: 20px;
+    margin: 15px 0;
+}
+
+#ongletsTaches button {
+    flex: 1;
+    background: transparent;
+    color: #795E4B;
+    border: none;
+    border-bottom: 1px solid transparent;
+    border-radius: 0;
+    padding: 10px 0;
+    margin: 0;
+    font-size: 15px;
+    font-weight: normal;
+}
+
+#ongletsTaches button.actif {
+    border-bottom: 1px solid #795E4B;
+}
+/* Priorité du jour - version compacte */
+
+#prioriteJour {
+    padding: 10px;
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+#boutonPriorite {
+    padding: 10px;
+    font-size: 13px;
+}
+
+#encouragementJour {
+    font-style: normal;
+    font-size: 12px;
+    text-transform: none;
+    letter-spacing: 0;
+    margin: 10px 0;
+}
+
+#ongletsTaches {
+    margin: 10px 0;
+}
+/* Priorité compacte - correction */
+
+#prioriteJour {
+    padding: 8px !important;
+    margin: 8px 0 !important;
+    font-size: 14px !important;
+}
+
+#boutonPriorite {
+    padding: 10px !important;
+    font-size: 13px !important;
+}
+
+#encouragementJour {
+    font-style: normal !important;
+    text-transform: none !important;
+    font-size: 12px !important;
+    letter-spacing: 0 !important;
+    margin: 8px 0 !important;
+}
+/* Liste des tâches - version compacte */
+
+#listeTaches li {
+    padding: 10px !important;
+    gap: 8px !important;
+    margin-top: 8px !important;
+}
+
+#listeTaches li > span {
+    font-size: 14px !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    text-align: left;
+}
+
+#listeTaches li > button {
+    font-size: 11px !important;
+    padding: 8px !important;
+    letter-spacing: 0 !important;
+    flex-shrink: 0;
+}
+/* Progression du jour compacte */
+
+#progressionJournee {
+    margin: 15px 0 !important;
+    padding: 10px 0 !important;
+    border: none !important;
+}
+
+#progressionJournee h3 {
+    font-size: 13px !important;
+    margin: 0 0 5px !important;
+    font-weight: normal;
+}
+
+#texteProgression {
+    font-size: 12px !important;
+    margin: 5px 0 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+#barreJournee {
+    height: 7px !important;
+    display: block;
+    margin: 8px 0 !important;
+}
+/* Les deux cartes de la page Tâches */
+
+body > section:has(#cartePriorite) {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+}
+
+#cartePriorite,
+#carteTaches {
+    background: rgba(255, 249, 242, 0.65);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 24px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+#cartePriorite > h3 {
+    font-size: 15px !important;
+    margin: 0 0 10px !important;
+}
+
+#carteTaches #ongletsTaches {
+    margin-top: 0;
+}
+/* Masquer définitivement l'ancienne carte */
+
+body > section[hidden] {
+    display: none !important;
+}
+#carteTaches #encouragementJour {
+    color: #594437 !important;
+    text-align: center;
+    font-size: 13px !important;
+    margin: 15px 0 0 !important;
+    font-style: normal !important;
+}
+/* Harmonisation des tâches de demain */
+
+#listeTachesDemain li {
+    padding: 10px !important;
+    margin-top: 8px !important;
+    font-size: 14px !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+#listeTachesDemain button {
+    font-size: 11px !important;
+    padding: 8px !important;
+    letter-spacing: 0 !important;
+}
+/* Harmonisation des boutons d'action */
+
+#listeTaches > li > button,
+#listeTachesDemain > li > button {
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+/* Tâches sans rectangle */
+
+#listeTaches > li,
+#listeTachesDemain > li {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid rgba(121,94,75,0.15) !important;
+}
+/* Bouton Ajouter minimaliste */
+
+#boutonAjouterTache {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 26px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+/* Harmonisation de la typographie */
+
+#prioriteJour,
+#boutonPriorite,
+#nouvelleTache,
+#nouvelleTache::placeholder,
+#texteProgression,
+#encouragementJour,
+#ongletsTaches ~ p {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-style: normal !important;
+    font-size: 14px;
+}
+/* Carte énergie épurée */
+#carteEnergie {
+    padding: 18px 12px;
+}
+
+#carteEnergie h2 {
+    font-size: 19px;
+    margin: 0 0 15px;
+}
+
+#carteEnergie button {
+    font-size: 13px;
+    padding: 10px 12px;
+    margin: 4px;
+    border-radius: 12px;
+}
+
+#carteEnergie p {
+    font-size: 14px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-style: normal;
+    margin: 15px 0 0;
+}
+/* Assistant - Style épuré */
+
+#assistantClarea {
+    padding: 18px;
+}
+
+#assistantClarea h2 {
+    font-size: 20px;
+    margin: 8px 0 15px;
+}
+
+#assistantClarea > p {
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+#mesPensees {
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 15px;
+    height: 100px;
+    min-height: 100px;
+}
+
+#assistantClarea > button {
+    font-size: 13px;
+    padding: 12px;
+    margin-top: 10px;
+}
+/* Harmonisation des textes de l'assistant */
+
+#message,
+#assistantClarea > p,
+#mesPensees,
+#mesPensees::placeholder {
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    font-style: normal !important;
+    font-size: 15px !important;
+}
+/* Plan d'action épuré */
+
+#planAction {
+    text-align: left;
+    margin-top: 20px;
+}
+
+#planAction h3 {
+    font-size: 17px;
+    margin: 18px 0 10px;
+}
+
+#planAction p,
+#planAction li {
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    font-size: 15px !important;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+#planAction button {
+    width: 100%;
+    font-size: 13px;
+    padding: 12px;
+    margin: 12px 0;
+}
+/* Alignement de la date et de l'heure */
+#dateHeureRappel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 15px 0;
+}
+
+#dateHeureRappel label {
+    display: block;
+    text-align: left;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+#dateHeureRappel input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0;
+}
+/* Typographie des rappels */
+section:has(#nomRappel) p,
+section:has(#nomRappel) input,
+#listeRappels li,
+#listeRappels span,
+#texteProchainRappel {
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    font-style: normal !important;
+}
+
+section:has(#nomRappel) input::placeholder {
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+/* Liste des rappels épurée */
+#listeRappels li {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(121, 94, 75, 0.20) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 12px 0 !important;
+    margin: 0 !important;
+}
+/* Boutons des rappels */
+#listeRappels li > button {
+    background: #F0E9E1 !important;
+    border: none !important;
+    border-radius: 12px !important;
+    color: #594437 !important;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    box-shadow: none !important;
+}
+/* Chronomètre circulaire Focus */
+#espaceFocus .chronoFocus {
+    width: 180px;
+    height: 180px;
+    border: 3px solid #BCA38F;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    font-weight: 400;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Texte et espacement du mode Focus */
+#espaceFocus h3,
+#espaceFocus p,
+#espaceFocus button,
+#espaceFocus label {
+    text-transform: none;
+    letter-spacing: 0.3px;
+}
+
+#espaceFocus p {
+    margin: 10px 0;
+}
+
+#espaceFocus h3 {
+    margin: 15px 0;
+}
+/* Design compact du mode Focus */
+#espaceFocus * {
+    text-transform: none !important;
+    letter-spacing: 0.3px !important;
+}
+
+#espaceFocus .chronoFocus {
+    width: 150px;
+    height: 150px;
+    margin: 15px auto;
+}
+
+#espaceFocus h3 {
+    font-size: 19px;
+    margin: 10px 0;
+}
+
+#espaceFocus p,
+#espaceFocus label {
+    font-size: 14px;
+}
+
+#espaceFocus button {
+    font-size: 14px;
+    padding: 12px;
+}
+
+#espaceFocus button:nth-of-type(2) {
+    background: #795E4B;
+    color: white;
+}
+/* Fond et taille du mode Focus */
+#espaceFocus {
+    position: relative !important;
+    inset: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 18px !important;
+    margin: 15px auto !important;
+    border-radius: 24px !important;
+    background: rgba(255, 249, 242, 0.55) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    overflow: visible !important;
+    box-sizing: border-box;
+}
+
+#espaceFocus .chronoFocus {
+    margin: 12px auto !important;
+}
+
+#espaceFocus button {
+    margin: 6px 0 !important;
+}
+/* Page indépendante M'aider */
+#aideTache {
+    max-width: 550px;
+    margin: 15px auto !important;
+    padding: 18px !important;
+    background: rgba(255, 249, 242, 0.60) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 24px !important;
+    box-sizing: border-box;
+}
+
+#aideTache h3,
+#aideTache p,
+#aideTache label {
+    text-transform: none !important;
+    letter-spacing: 0.3px !important;
+}
+
+#aideTache p {
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+#aideTache > button:last-of-type {
+    background: #795E4B;
+    color: white;
+}
+/* Finitions du mode Focus */
+#espaceFocus {
+    z-index: 1 !important;
+    padding: 14px !important;
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+#espaceFocus .chronoFocus {
+    width: 130px;
+    height: 130px;
+    font-size: 40px !important;
+}
+
+#espaceFocus > button:nth-of-type(2) {
+    background: #EFE6DD;
+    color: #594437;
+}
+
+#espaceFocus > button:nth-of-type(3) {
+    background: #795E4B;
+    color: white;
+}
+/* Choix des minutes Focus */
+.choixDureeFocus {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+#espaceFocus .choixDureeFocus button {
+    width: auto;
+    min-width: 65px;
+    padding: 10px 15px;
+    border-radius: 30px;
+    background: rgba(255, 249, 242, 0.6);
+    border: 1px solid #CDBBAD;
+    color: #795E4B;
+    font-size: 13px;
+}
+
+#espaceFocus .choixDureeFocus button.actif {
+    background: #795E4B;
+    color: white;
+    border-color: #795E4B;
+}
+/* Cercle dynamique du chronomètre */
+#espaceFocus .chronoFocus {
+    border: 4px solid transparent !important;
+
+    background:
+        linear-gradient(#F5F0EB, #F5F0EB) padding-box,
+        conic-gradient(
+            #795E4B var(--progression, 100%),
+            #DED0C3 0
+        ) border-box !important;
+
+    border-radius: 50%;
+}
+/* Onglets des rappels */
+#ongletsRappels {
+    display: flex;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+#ongletsRappels button {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #D8CBBE;
+    border-radius: 0;
+    padding: 12px;
+    margin: 0;
+    color: #A99A8B;
+}
+
+#ongletsRappels button.actif {
+    background: transparent;
+    color: #795E4B;
+    border-bottom: 2px solid #795E4B;
+}
+#listeRappels li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36px 36px 36px;
+    align-items: center;
+    gap: 8px;
+}
+
+#listeRappels li > button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: 0;
+}
+/* Alignement des ambiances sur iPhone */
+@media (max-width: 480px) {
+    #choixAmbiance {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    #choixAmbiance button {
+        min-width: 0;
+        width: 100%;
+        font-size: 9px;
+        letter-spacing: 0;
+        padding: 5px 0;
+        text-transform: none;
+    }
+}
+/* Lisibilité sur téléphone */
+@media (max-width: 480px) {
+    body {
+        color: #594437;
+    }
+
+    section p,
+    section label {
+        color: #695345;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: #806B5C;
+        opacity: 1;
+    }
+
+    #menuClarea button {
+        color: #806B5C;
+    }
+
+    #menuClarea button.actif {
+        color: #594437;
+    }
+
+    #carteBienveillance p {
+        color: white;
+    }
+}
+/* Nouveau fond beige chaud */
+
+body {
+    background: linear-gradient(
+        135deg,
+        #FAF3E8,
+        #E8D8C8,
+        #B99B80,
+        #E8D8C8
+    );
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+/* Effet verre lumineux CLARÉA */
+
+body > section,
+.carteResume,
+#menuClarea {
+    background: rgba(255, 249, 242, 0.35);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.8),
+        0 10px 30px rgba(89, 68, 55, 0.12);
+}
+/* Navigation flottante effet verre */
+
+#menuClarea {
+    left: 12px;
+    right: 12px;
+    bottom: 15px;
+    width: auto;
+    border-radius: 28px;
+    background: rgba(255, 247, 237, 0.45);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.8),
+        0 8px 30px rgba(89, 68, 55, 0.15);
+}
+
+#menuClarea button.actif {
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 22px;
+}
+
+body {
+    padding-bottom: 130px;
+}
+/* Effet verre lumineux du mode Focus */
+
+#espaceFocus {
+    background: rgba(255, 249, 242, 0.25) !important;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        inset 0 2px 8px rgba(255, 255, 255, 0.7),
+        0 10px 30px rgba(89, 68, 55, 0.12);
+}
+
+#espaceFocus .chronoFocus {
+    box-shadow:
+        inset 0 2px 12px rgba(255, 255, 255, 0.7),
+        0 8px 25px rgba(89, 68, 55, 0.15);
+}
+
+#espaceFocus .choixDureeFocus button:not(.actif) {
+    background: rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.6);
+}
+/* Chronomètre transparent */
+
+#espaceFocus .chronoFocus {
+    position: relative;
+    border: 4px solid transparent !important;
+    background: transparent !important;
+}
+
+#espaceFocus .chronoFocus::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    padding: 4px;
+    background: conic-gradient(
+        #795E4B var(--progression, 100%),
+        rgba(255, 255, 255, 0.4) 0
+    );
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+/* Contour fin du chronomètre */
+
+#espaceFocus .chronoFocus {
+    border-width: 2px !important;
+}
+
+#espaceFocus .chronoFocus::before {
+    inset: -2px;
+    padding: 2px;
+}
+/* Page M'aider - Verre lumineux */
+
+#aideTache {
+    background: rgba(255, 249, 242, 0.25) !important;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        inset 0 2px 8px rgba(255, 255, 255, 0.7),
+        0 10px 30px rgba(89, 68, 55, 0.12);
+}

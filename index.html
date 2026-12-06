@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLARÉA</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#E8D8C8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+</head>
+<body>
+
+    <h1 class="logoClarea">CLARÉA</h1>
+    <section id="monAujourdhui">
+        <div id="accueilPersonnalise">
+
+    <h2 class="bienvenueClarea">Bienvenue chez toi</h2>
+
+    <p>De quoi as-tu besoin aujourd'hui ?</p>
+
+    <div id="choixAmbiance">
+
+    <button onclick="changerAmbiance('reconfort')">
+        <img src="images/reconfort.png" alt="">
+        Réconfort
+    </button>
+
+    <button onclick="changerAmbiance('apaisement')">
+        <img src="images/apaisement.png" alt="">
+        Apaisement
+    </button>
+
+    <button onclick="changerAmbiance('souffler')">
+        <img src="images/souffler.png" alt="">
+        Souffler
+    </button>
+
+    <button onclick="changerAmbiance('motivation')">
+        <img src="images/motivation.png" alt="">
+        Motivation
+    </button>
+
+    <button onclick="changerAmbiance('evasion')">
+        <img src="images/evasion.png" alt="">
+        Évasion
+    </button>
+
+</div>
+
+    <div id="carteBienveillance">
+        <img id="imageAmbiance" src="images/reconfort.png" alt="Ambiance réconfortante">
+
+        <p>✧ Un petit mot pour toi</p>
+
+        <h3 id="messageBienveillance">
+            Tu n'as pas besoin de tout réussir aujourd'hui.
+        </h3>
+
+        <p id="conseilBienveillance">
+            Choisis une petite chose à faire.
+            Le reste peut attendre.
+        </p>
+
+        <p>Avec douceur, CLARÉA ♡</p>
+
+    </div>
+
+</div>
+    <h2>Ma journée</h2>
+
+    <p id="dateAujourdhui"></p>
+    <button id="boutonInstant" onclick="ouvrirPage('instant')">
+    Un instant pour soi →
+</button>
+
+    <div class="resumeJournee">
+        <div class="carteResume">
+            <h3 id="nombreTaches">0</h3>
+            <p>Tâches restantes</p>
+        </div>
+
+        <div class="carteResume">
+            <h3 id="nombreRappels">0</h3>
+            <p>Rappels à venir</p>
+        </div>
+    </div>
+
+    <h3>Ma prochaine priorité</h3>
+    <p id="prioriteJour"></p>
+    <button id="boutonPriorite"
+    onclick="commencerPriorite()"
+    style="width: 100%; margin: 0;
+    background: #795E4B; color: white;">
+    ▷ Commencer ma priorité
+</button>
+
+    <p id="encouragementJour">
+    Chaque petite action compte. 🤎
+</p>
+<div id="prochainRappel">
+    <h3>Mon prochain rappel</h3>
+    <p id="texteProchainRappel">
+        Aucun rappel à venir.
+    </p>
+</div>
+    <div id="progressionJournee">
+    <h3>Ma progression du jour</h3>
+
+    <p id="texteProgression">0 tâche terminée</p>
+
+    <progress id="barreJournee"
+        value="0" max="100"
+        style="width: 100%; height: 15px;">
+    </progress>
+</div>
+</section>
+
+    <section id="carteEnergie">
+    <h2>Mon énergie du jour</h2>
+
+        <button onclick="choisirEnergie('faible')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="vertical-align: middle;">
+                <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>
+            </svg>
+            Faible
+        </button>
+
+        <button onclick="choisirEnergie('moyen')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="vertical-align: middle;">
+                <path d="M3 8h14v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/>
+                <path d="M17 9h2a3 3 0 0 1 0 6h-2M3 22h17M8 2v3M12 2v3"/>
+            </svg>
+            Moyen
+        </button>
+
+        <button onclick="choisirEnergie('eleve')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="vertical-align: middle;">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>
+            </svg>
+            Élevé
+        </button>
+
+        <p id="message" aria-live="polite"></p>
+    </section>
+
+    <section>
+        <div id="ongletsTaches">
+    <button class="actif" onclick="choisirJour('aujourdhui')">
+        Aujourd'hui
+    </button>
+
+    <button onclick="choisirJour('demain')">
+        Demain
+    </button>
+</div>
+    <div id="tachesAujourdhui">
+    <p>Une chose à la fois, sans pression.</p>
+
+    <input type="text" id="nouvelleTache" placeholder="Ajouter une tâche...">
+    <button id="boutonAjouterTache"
+onclick="ajouterTache()"
+aria-label="Ajouter une tâche">+</button>
+
+    <ul id="listeTaches"></ul>
+</div>
+    </section>
+
+
+    <section>
+    <h2>✦ Mes tâches de demain</h2>
+    <p>Ce qui peut attendre attendra.</p>
+
+    <ul id="listeTachesDemain"></ul>
+</section>
+   <section id="assistantClarea">
+        <h2>✦ Débloque-moi</h2>
+
+        <p>Trop de choses en tête ?
+        Écris tout, même dans le désordre.</p>
+
+        <textarea id="mesPensees"
+            placeholder="Écris ce que tu as en tête..."
+            rows="3"></textarea>
+
+        <button onclick="organiserPensees()">Aide-moi à m'organiser</button>
+
+        <div id="planAction"></div>
+    </section>
+<section>
+    <h2>✦ Mes rappels</h2>
+
+    <p>Libère ton esprit, CLARÉA garde tes rappels.</p>
+
+    <button id="ouvrirFormulaireRappel"
+    onclick="let f = document.getElementById('formulaireRappel'); f.hidden = !f.hidden;">
+    + Ajouter un rappel
+</button>
+
+<div id="formulaireRappel" hidden>
+
+    <input type="text" id="nomRappel"
+        placeholder="De quoi dois-tu te souvenir ?">
+
+    <div id="dateHeureRappel">
+        <div>
+            <label for="dateRappel">Date</label>
+            <input type="date" id="dateRappel">
+        </div>
+
+        <div>
+            <label for="heureRappel">Heure</label>
+            <input type="time" id="heureRappel">
+        </div>
+    </div>
+
+   <button id="boutonValiderRappel" onclick="ajouterRappel()">
+        Ajouter mon rappel
+    </button>
+
+</div>
+
+    <div id="ongletsRappels">
+    <button id="rappelsActifs"
+        class="actif"
+        onclick="changerOngletRappels('actifs')">
+        À faire
+    </button>
+
+    <button id="rappelsTermines"
+        onclick="changerOngletRappels('termines')">
+        Terminés
+    </button>
+</div>
+
+<ul id="listeRappels"></ul>
+</section>
+<section id="instantPourSoi" style="display: none;">
+
+    <button onclick="ouvrirPage('accueil')">
+        ← Retour
+    </button>
+
+    <h2>Un instant pour soi</h2>
+
+    <article class="histoireClarea">
+
+        <h3>L'histoire de CLARÉA</h3>
+
+        <p>Pendant de nombreuses années, je me suis sentie différente des autres, sans vraiment comprendre pourquoi.</p>
+
+        <p>Ce n'est que récemment que j'ai appris que j'avais le TDAH. J'ai enfin pu mettre un mot sur mon fonctionnement depuis l'enfance.</p>
+
+        <p>Grâce à ma mère, qui m'encourage à m'améliorer chaque jour, j'ai eu envie de transformer mes difficultés en quelque chose d'utile.</p>
+
+        <p>J'ai longtemps cherché une application qui me corresponde. Je ne l'ai jamais vraiment trouvée.</p>
+
+        <p>Alors, j'ai décidé de créer CLARÉA.</p>
+
+        <h3>Pourquoi CLARÉA ?</h3>
+
+        <p>CLARÉA est un nom inspiré de la clarté.</p>
+
+        <p>J'ai voulu créer un espace où l'on peut se retrouver, respirer et avancer à son rythme.</p>
+
+        <p class="sloganClarea">
+            Moins de bruit dans l'esprit.
+            Plus de clarté dans la vie.
+        </p>
+<p class="signatureClarea">
+    Avec douceur, la créatrice de CLARÉA.
+</p>
+    </article>
+
+</section>
+<nav id="menuClarea">
+    <button class="actif" onclick="ouvrirPage('accueil')">
+        <svg viewBox="0 0 24 24">
+            <path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/>
+        </svg>
+        <span>Accueil</span>
+    </button>
+
+    <button onclick="ouvrirPage('taches')">
+        <svg viewBox="0 0 24 24">
+            <path d="M9 6H21M9 12H21M9 18H21"/>
+            <path d="M3 5L4 6L6 4M3 11L4 12L6 10M3 17L4 18L6 16"/>
+        </svg>
+        <span>Tâches</span>
+    </button>
+
+    <button onclick="ouvrirPage('assistant')">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z"/>
+        </svg>
+        <span>Assistant</span>
+    </button>
+
+    <button onclick="ouvrirPage('rappels')">
+        <svg viewBox="0 0 24 24">
+            <path d="M18 8A6 6 0 0 0 6 8C6 15 3 15 3 17H21C21 15 18 15 18 8M10 21H14"/>
+        </svg>
+        <span>Rappels</span>
+    </button>
+</nav>    
+<script src="script.js"></script>
+
+</body>
+</html>
