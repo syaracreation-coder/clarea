@@ -1121,7 +1121,7 @@ button, label, li, input, textarea {
     text-align: center;
 }
 
-#instantPourSoi .histoireClarea p:not(.signatureClarea):not(.sloganClarea) {
+#instantPourSoi .histoireClarea p:not(.signatureClarea):not(.sloganClarea):not(.copyrightClarea) {
     text-align: justify;
 }
 /* Typographie de l'histoire de CLARÉA */
@@ -1153,7 +1153,7 @@ button, label, li, input, textarea {
     text-align: right !important;
     font-size: 14px !important;
 }
-#instantPourSoi .histoireClarea p:not(.signatureClarea):not(.sloganClarea) {
+#instantPourSoi .histoireClarea p:not(.signatureClarea):not(.sloganClarea):not(.copyrightClarea):not(.copyrightClarea) {
     text-align: left !important;
 }
 #instantPourSoi button {
@@ -1906,4 +1906,15 @@ body {
     box-shadow:
         inset 0 2px 8px rgba(255, 255, 255, 0.7),
         0 10px 30px rgba(89, 68, 55, 0.12);
+}/* Droits d'auteur CLARÉA */
+#instantPourSoi .histoireClarea p.copyrightClarea {
+    font-size: 12px !important;
+    text-align: center !important;
+    color: #795E4B !important;
+    font-weight: normal !important;
+    font-style: normal !important;
+    line-height: 1.5 !important;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(121, 94, 75, 0.2);
 }
